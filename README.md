@@ -1,42 +1,31 @@
 # Yosime Flood — Mathematics
 
-Static academic website prepared for https://yoyoflo.github.io/.
-All pages and PDFs are ready to publish; no Jekyll, Node.js, or build step is required.
+My academic website, with lecture notes, projects, seminar talks, selected solutions, and my curriculum vitae.
 
-## Publish on GitHub Pages
+**Website:** [yoyoflo.github.io](https://yoyoflo.github.io/)
 
-1. Create a **public** repository owned by `yoyoflo`, named exactly `yoyoflo.github.io`.
-2. Upload the contents of this folder to the repository root on `main`. The root must contain `index.html`, not an extra enclosing folder.
-3. In **Settings → Pages**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, and save.
-4. Wait for the Pages deployment to succeed and visit https://yoyoflo.github.io/.
+## Repository structure
 
-The public repository exposes the uploaded site files and PDFs. This package contains only website content and documentation, with no ChatGPT authentication or hosting configuration.
+- `index.html` — homepage
+- `about/` — academic background and research interests
+- `notes/` — lecture notes and PDFs
+- `projects/` — mathematical projects
+- `talks/` — seminar talks and PDFs
+- `solutions/` — selected solutions
+- `thesis/` — bachelor's thesis
+- `cv/yosime-flood-cv.pdf` — academic CV
+- `assets/` — shared styles and images
 
-## Edit and upload work
+## Development
 
-- Home: `index.html`
-- About: `about/index.html`
-- Notes list: `notes/index.html`
-- Projects list: `projects/index.html`
-- Talks list: `talks/index.html`
-- Solutions list: `solutions/index.html`
-- CV placeholder: `cv/index.html`
-- Shared styling: `assets/style.css`
-- Thesis and talk overview pages: `work/<title>/index.html`
+The site uses static HTML and CSS and is hosted on GitHub Pages. No build step is required.
 
-To add notes, upload a PDF into `notes/`, then copy an existing entry in `notes/index.html` and update its title, link, and description. Notes and solutions open PDFs directly; their navigation tabs open the corresponding index.
+To preview it locally, run:
 
-The header and profile sidebar are static HTML repeated on each page. If changing shared navigation or contact information, update it across all `index.html` files and `404.html`.
+```sh
+python3 -m http.server 8000
+```
 
-To replace a PDF without changing links, use the same filename. If its page count or description changes, update the corresponding list entry as well.
+Then open [localhost:8000](http://localhost:8000/). Use a local server so that links relative to the site root resolve correctly.
 
-## Preview locally
-
-From this folder run `python3 -m http.server 8000`, then open http://localhost:8000/.
-Use this local server rather than opening HTML files directly, because links are relative to the website root.
-
-## Migration notes
-
-Prepared from the existing Sites source, version 20, commit fa78e04c569189f368f340aebe42396c373dd810.
-The seven original PDFs were copied byte-for-byte, including the revised algebraic geometry contents page.
-The minimalist page structure and content are preserved. Fonts use a system sans-serif fallback so no external font download is required. The profile photo and academic CV remain placeholders.
+To update a document while preserving its links, replace the PDF at the same path. When adding a new document, add an entry to the relevant index page. Shared navigation and profile information are repeated across the HTML pages and should be updated consistently.
